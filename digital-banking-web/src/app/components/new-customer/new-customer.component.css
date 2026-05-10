@@ -1,0 +1,14 @@
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  margin-top: 3rem;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.text-danger {
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}

@@ -1,0 +1,101 @@
+<div class="grid grid-cols-2" style="grid-template-columns: 2fr 1fr;">
+  
+  <!-- Left Column: Search & Account Details -->
+  <div class="glass-card">
+    <h2>Détails du Compte</h2>
+    <form [formGroup]="accountFormGroup" (ngSubmit)="handleSearchAccount()" class="mb-4 search-input-wrapper">
+      <input type="text" formControlName="accountId" class="form-control" placeholder="Entrez l'ID du compte...">
+      <button class="btn btn-primary">🔍 Rechercher</button>
+    </form>
+
+    <ng-container *ngIf="accountObservable$ | async as accountDetails; else errorTemplate">
+      <div class="account-summary mb-4">
+        <div class="summary-item">
+          <span class="label">Compte ID</span>
+          <span class="value">{{ accountDetails.accountId }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Solde Actuel</span>
+          <span class="value text-success font-bold">{{ accountDetails.balance | number:'1.2-2' }} MAD</span>
+        </div>
+      </div>
+
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Montant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let op of accountDetails.accountOperationDTOs">
+            <td>{{ op.id }}</td>
+            <td>{{ op.operationDate | date:'short' }}</td>
+            <td>
+              <span class="badge" [ngClass]="op.type === 'CREDIT' ? 'badge-success' : 'badge-danger'">
+                {{ op.type }}
+              </span>
+            </td>
+            <td class="font-bold">{{ op.amount | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="pagination mt-4">
+        <li *ngFor="let item of [].constructor(accountDetails.totalPages); let page = index">
+          <button class="page-btn" [ngClass]="page === currentPage ? 'active' : ''" (click)="gotoPage(page)">
+            {{ page + 1 }}
+          </button>
+        </li>
+      </ul>
+    </ng-container>
+
+    <ng-template #errorTemplate>
+      <div class="text-danger mt-4" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Right Column: Operations -->
+  <div class="glass-card" *ngIf="accountObservable$ | async">
+    <h2>Effectuer une Opération</h2>
+    <form [formGroup]="operationFormGroup" (ngSubmit)="handleAccountOperation()">
+      
+      <div class="operation-radios mb-4">
+        <label class="radio-label">
+          <input type="radio" formControlName="operationType" value="DEBIT"> Débit
+        </label>
+        <label class="radio-label">
+          <input type="radio" formControlName="operationType" value="CREDIT"> Crédit
+        </label>
+        <label class="radio-label">
+          <input type="radio" formControlName="operationType" value="TRANSFER"> Virement
+        </label>
+      </div>
+
+      <div class="form-group" *ngIf="operationFormGroup.value.operationType === 'TRANSFER'">
+        <label class="form-label">Compte Destinataire</label>
+        <input type="text" formControlName="accountDestination" class="form-control" placeholder="ID du compte">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Montant (MAD)</label>
+        <input type="number" formControlName="amount" class="form-control" placeholder="0.00">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <input type="text" formControlName="description" class="form-control" placeholder="Motif de l'opération">
+      </div>
+
+      <button class="btn btn-primary w-100 mt-4">
+        Exécuter l'opération
+      </button>
+
+    </form>
+  </div>
+
+</div>

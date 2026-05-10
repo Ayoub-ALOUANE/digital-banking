@@ -1,0 +1,15 @@
+<nav class="navbar glass-card">
+  <div class="nav-brand">
+    <span class="logo-icon">🏦</span>
+    <span class="logo-text">Digital Banking</span>
+  </div>
+  <ul class="nav-links" *ngIf="authService.isAuthenticated">
+    <li><a routerLink="/customers" routerLinkActive="active" class="nav-link">Clients</a></li>
+    <li><a routerLink="/accounts" routerLinkActive="active" class="nav-link">Comptes</a></li>
+    <li><a routerLink="/new-customer" routerLinkActive="active" class="nav-link btn btn-primary text-white">Nouveau Client</a></li>
+    <li class="ms-3"><button (click)="handleLogout()" class="btn btn-outline-danger btn-sm">Logout ({{authService.username}})</button></li>
+  </ul>
+  <ul class="nav-links" *ngIf="!authService.isAuthenticated">
+    <li><a routerLink="/login" routerLinkActive="active" class="nav-link btn btn-primary text-white">Login</a></li>
+  </ul>
+</nav>

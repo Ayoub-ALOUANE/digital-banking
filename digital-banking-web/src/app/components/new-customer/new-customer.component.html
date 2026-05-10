@@ -1,0 +1,31 @@
+<div class="glass-card form-container">
+  <h2>Nouveau Client</h2>
+  <p class="text-muted mb-4">Veuillez remplir les informations pour ajouter un nouveau client au système.</p>
+
+  <form [formGroup]="newCustomerFormGroup" (ngSubmit)="handleSaveCustomer()">
+    
+    <div class="form-group">
+      <label class="form-label">Nom complet</label>
+      <input type="text" formControlName="name" class="form-control" placeholder="Entrez le nom du client">
+      <span class="text-danger" *ngIf="newCustomerFormGroup.controls['name'].touched
+            && newCustomerFormGroup.controls['name'].errors
+            && newCustomerFormGroup.controls['name'].errors['required']">
+        Le nom est requis.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Adresse Email</label>
+      <input type="text" formControlName="email" class="form-control" placeholder="Entrez l'email du client">
+      <span class="text-danger" *ngIf="newCustomerFormGroup.controls['email'].touched
+            && newCustomerFormGroup.controls['email'].errors
+            && newCustomerFormGroup.controls['email'].errors['email']">
+        L'email n'est pas valide.
+      </span>
+    </div>
+
+    <button [disabled]="!newCustomerFormGroup.valid" class="btn btn-primary w-100 mt-4">
+      ✨ Enregistrer le Client
+    </button>
+  </form>
+</div>
